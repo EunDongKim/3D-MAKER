@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="ko" class="no-js">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>출력 문의하기 | 3DMAKER</title>
+    <meta name="description" content="출력 문의하기. PLA·PETG 3D 프린팅 출력대행. STL·3MF·ZIP 파일 그대로, 1개부터. 기본료 8,000원부터, 견적은 이메일로.">
+    <meta name="robots" content="noindex">
+    <script>document.documentElement.classList.remove("no-js")</script>
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32">
+    <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+    <link rel="stylesheet" href="assets/css/main.css?v=2026121904">
+  </head>
+  <body>
+    <!-- sync:header page="inquiry" -->
+    <a class="skip" href="#main">본문 바로가기</a>
+    <header class="hd">
+      <div class="wrap hd-in">
+        <a class="logo" href="index.html"><img src="assets/img/logo.png" alt="3DMAKER 메인으로" width="154" height="22"></a>
+        <nav class="hd-nav" aria-label="주요 메뉴"><a href="price.html">가격·이용 안내</a><a href="faq.html">자주 묻는 질문</a></nav>
+        <div class="hd-act">
+          <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu-panel">메뉴</button>
+        </div>
+      </div>
+    </header>
+    <div id="menu-panel" class="menu" hidden>
+      <div class="menu-in">
+        <nav class="menu-links" aria-label="페이지 메뉴"><a href="price.html">가격·이용 안내</a><a href="faq.html">자주 묻는 질문</a></nav>
+        <div class="menu-ch">
+          <h2>문의</h2>
+          <ul>
+            <li><span>이메일</span><a href="mailto:3dmakergoyang@gmail.com">3dmakergoyang@gmail.com</a></li>
+            <li><span>전화</span><a href="tel:050714653222">0507-1465-3222</a></li>
+            <li><span>문자</span><a href="sms:050714653222">0507-1465-3222</a></li>
+            <li><span>카카오톡</span><a href="https://open.kakao.com/o/ssF8saOi" target="_blank" rel="noopener noreferrer">오픈채팅방 열기</a></li>
+            <li><span>네이버 톡톡</span><a href="https://talk.naver.com/ct/w2her7n?frm=mnmb&amp;frm=nmb_detail#nafullscreen" target="_blank" rel="noopener noreferrer">톡톡 열기</a></li>
+          </ul>
+        </div>
+        <a class="menu-ev" href="event.html">이벤트</a>
+      </div>
+    </div>
+    <!-- /sync:header -->
+    <main id="main">
+      <div class="wrap">
+        <div class="page-head">
+          <h1>출력 문의하기</h1>
+          <p>입금 전까지는 비용이 들지 않아요. 견적은 입력하신 이메일로 보내 드려요.</p>
+        </div>
+        <div class="stack" id="bands" aria-live="polite">
+          <div class="notice is-err" id="band-closed" hidden>지금은 접수할 수 없어요. 잠시 후 다시 시도하거나 아래 문의로 연락해 주세요.</div>
+          <div class="notice is-tint" id="band-inapp" hidden>이 화면에서 파일을 올릴 수 없다면 기본 브라우저로 열어 주세요. 카카오톡: 오른쪽 위 메뉴 → 다른 브라우저로 열기</div>
+        </div>
+        <nav class="jump" aria-label="작성 순서"><a href="#sec-file"><b>1</b>파일</a><a href="#sec-print"><b>2</b>출력 정보</a><a href="#sec-recv"><b>3</b>수령·일정</a><a href="#sec-me"><b>4</b>고객 정보</a><a href="#sec-send"><b>5</b>동의·제출</a></nav>
+        <div class="err-sum" id="err-sum" tabindex="-1" role="alert" hidden></div>
+        <noscript>
+          <p class="notice is-err" style="margin-top:20px">문의를 보내려면 자바스크립트를 켜 주세요.</p>
+        </noscript>
+        <form id="inq" class="form-grid" novalidate autocomplete="off">
+          <section class="fsec" id="sec-file" aria-labelledby="h-file">
+            <h2 id="h-file"><b>1</b>파일</h2>
+            <div class="field">
+              <span class="lbl" id="lbl-file">STL·3MF·ZIP 파일 1개 · 25MB까지 <em>(필수)</em></span>
+              <div class="drop" id="drop" aria-describedby="e-file h-file-1">
+                <label class="btn btn-2" id="file-btn">파일 고르기<input type="file" id="f-file" class="vh" aria-labelledby="lbl-file" aria-describedby="e-file h-file-1"></label>
+                <p class="sub" id="file-state" style="margin-top:12px">선택된 파일 없음</p>
+                <p class="file-name" id="file-name" hidden></p>
+                <p class="small sub pc-only" style="margin-top:4px">이 영역에 파일을 끌어 놓아도 돼요.</p>
+              </div>
+              <span class="msg-err" id="e-file" hidden></span> <span class="hint" id="h-file-1">부품이 여러 개면 합치지 말고 ZIP 하나로 묶어 주세요. 받은 파일은 풀거나 고치지 않고 그대로 출력해요.</span> <span class="hint">법령상 제조가 제한된 물품은 출력하지 않습니다. 자세한 내용은 <button type="button" class="btn-link" data-doc="terms">이용약관</button>을 확인해 주세요.</span> <span class="hint" data-cfg="@sizeLine">가로·세로·높이 최대 256mm</span>
+            </div>
+          </section>
+          <section class="fsec" id="sec-print" aria-labelledby="h-print">
+            <h2 id="h-print"><b>2</b>출력 정보</h2>
+            <fieldset class="field" id="g-material" role="radiogroup" aria-describedby="e-material">
+              <legend>소재 <em>(필수)</em></legend>
+              <div class="opts" id="mat-list"></div>
+              <span class="msg-err" id="e-material" hidden></span>
+            </fieldset>
+            <fieldset class="field" id="g-color" role="radiogroup" aria-describedby="e-color h-color">
+              <legend>색상 <em>(필수)</em></legend>
+              <p class="color-lock" id="color-lock">먼저 소재를 골라 주세요</p>
+              <div class="colors" id="color-list" hidden></div>
+              <span class="msg-err" id="color-reset" style="color:var(--ink);font-weight:400" hidden>소재를 바꿔서 색상을 다시 골라 주세요.</span> <span class="msg-err" id="e-color" hidden></span> <span class="hint" id="h-color">여러 색으로 출력하려면 요청사항에 적어 주세요.</span>
+            </fieldset>
+            <div class="field">
+              <label for="f-purpose">무엇을 만드시나요? <em>(선택)</em></label>
+              <select class="in" id="f-purpose" aria-describedby="h-purpose">
+                <option value="">제작 용도 고르기</option>
+              </select>
+              <span class="hint" id="h-purpose">고르시면 맞는 소재를 추천해 드려요</span>
+              <div class="notice is-tint" id="rec-box" hidden style="margin-top:10px">
+                <p id="rec-text"></p>
+                <p class="sub" id="rec-now"></p>
+                <button type="button" class="btn btn-2 btn-sm" id="rec-apply" style="margin-top:8px">추천대로 고르기</button>
+              </div>
+            </div>
+            <fieldset class="field" id="g-preset" role="radiogroup" aria-describedby="e-preset h-preset">
+              <legend>출력 설정 <em>(필수)</em></legend>
+              <span class="hint" id="h-preset" style="margin:-4px 0 8px">고르기 어려우면 표준을 고르세요. 이름 옆 ?를 누르면 설명이 보여요.</span>
+              <div class="opts" id="preset-list"></div>
+              <span class="msg-err" id="e-preset" hidden></span>
+            </fieldset>
+            <div class="field">
+              <label for="f-infill">인필 <em>(필수)</em></label>
+              <div style="display:flex;align-items:center;flex-wrap:wrap">
+                <div class="stepper"><button type="button" id="infill-minus" aria-label="인필 1% 줄이기" disabled>−</button><input class="in num" id="f-infill" inputmode="numeric" autocomplete="off" disabled aria-describedby="e-infill h-infill h-infill-2" placeholder="--"><button type="button" id="infill-plus" aria-label="인필 1% 늘리기" disabled>+</button></div>
+                <span class="unit">%</span>
+              </div>
+              <span class="hint" id="h-infill">프리셋을 고르면 기본값이 채워져요</span> <span class="hint" id="infill-def" hidden></span> <button type="button" class="btn-link" id="infill-reset" hidden style="margin-top:4px">기본값으로</button> <span class="hint" id="infill-changed" role="status"></span> <span class="msg-err" id="e-infill" hidden></span> <span class="hint" id="h-infill-2">인필은 물체 속을 채우는 비율이에요. 높을수록 튼튼하지만 무게·출력 시간·금액이 늘어요.</span>
+            </div>
+            <div class="field">
+              <label for="f-qty">출력 수량 <em>(필수)</em></label>
+              <div style="display:flex;align-items:center">
+                <div class="stepper"><button type="button" id="qty-minus" aria-label="수량 줄이기">−</button><input class="in num" id="f-qty" inputmode="numeric" value="1" aria-describedby="e-qty h-qty"><button type="button" id="qty-plus" aria-label="수량 늘리기">+</button></div>
+                <span class="unit">개</span>
+              </div>
+              <span class="msg-err" id="e-qty" hidden></span><span class="hint" id="h-qty">50개보다 많으면 요청사항에 적어 주세요.</span>
+            </div>
+          </section>
+          <section class="fsec" id="sec-recv" aria-labelledby="h-recv">
+            <h2 id="h-recv"><b>3</b>수령·일정</h2>
+            <fieldset class="field" id="g-recv" role="radiogroup" aria-describedby="e-recv">
+              <legend>수령 방법 <em>(필수)</em></legend>
+              <div class="opts"> <label class="opt"><input type="radio" name="recv" value="PICKUP"><span class="dot"></span><span><b>직접 수령</b><span class="d" data-cfg="@pickupRow">0원 · 경기도 고양시 덕양구 충장로 152번길 39</span></span></label> <label class="opt"><input type="radio" name="recv" value="PARCEL"><span class="dot"></span><span><b>택배</b><span class="d" data-cfg="@shipShort">3,000원 (제주·도서산간 7,000원) · 25,000원 이상 무료</span></span></label> </div>
+              <span class="msg-err" id="e-recv" hidden></span>
+              <div class="notice" id="parcel-note" hidden style="margin-top:12px"><span data-cfg="@shipLong">택배 3,000원 · 제주·도서산간 7,000원 · 상품 금액 25,000원 이상 무료</span><br>택배는 배송 주소와 휴대폰 번호가 꼭 필요해요.</div>
+              <div class="addr-grid" id="addr-box" hidden>
+                <div class="field" style="margin:0">
+                  <label for="f-zip">배송 주소 <em>(필수)</em></label>
+                  <div class="zip-row"><input class="in" id="f-zip" readonly placeholder="우편번호" aria-describedby="e-addr"><button type="button" class="btn btn-2" id="addr-open">주소 검색</button></div>
+                </div>
+                <input class="in" id="f-addr" readonly placeholder="기본 주소" aria-label="기본 주소" aria-describedby="e-addr"> <span class="msg-err" id="e-addr" hidden></span>
+                <div class="notice is-tint" id="remote-note" hidden>제주·도서산간 지역이라 배송비가 <span data-cfg="shipping.remote" data-fmt="won">7,000원</span>이에요</div>
+                <div><input class="in" id="f-addr2" placeholder="상세 주소 (예: 101동 202호)" aria-label="상세 주소" maxlength="100" aria-describedby="e-addr2"><span class="msg-err" id="e-addr2" hidden></span></div>
+              </div>
+            </fieldset>
+            <div class="field"><label for="f-date">희망 완료일 <em>(필수)</em></label> <input class="in" type="date" id="f-date" aria-describedby="e-date h-date"><span class="msg-err" id="e-date" hidden></span> <span class="hint" id="h-date">완료일은 견적 메일에서 확정해 드려요.</span></div>
+            <div class="field">
+              <label for="f-note">요청사항 <em>(필수)</em></label> <textarea class="in" id="f-note" maxlength="1000" aria-describedby="e-note c-note" placeholder="예: 바닥 면이 매끈했으면 좋겠어요. 특별히 없으면 '없음'이라고 적어 주세요."></textarea>
+              <div class="counter" id="c-note"><span id="note-n">0</span> / 1,000</div>
+              <span class="msg-err" id="e-note" hidden></span>
+            </div>
+          </section>
+          <section class="fsec" id="sec-me" aria-labelledby="h-me">
+            <h2 id="h-me"><b>4</b>고객 정보</h2>
+            <div class="field"><label for="f-name">이름 <em>(필수) · 닉네임도 괜찮아요</em></label> <input class="in" id="f-name" autocomplete="off" maxlength="30" placeholder="이름 또는 닉네임" aria-describedby="e-name h-name"><span class="msg-err" id="e-name" hidden></span> <span class="hint" id="h-name" hidden>택배는 받는 분 이름으로 적어 주세요</span></div>
+            <div class="field"><label for="f-email">견적 받을 이메일 <em>(필수)</em></label> <input class="in" id="f-email" type="email" inputmode="email" autocomplete="off" maxlength="254" placeholder="name@example.com" aria-describedby="e-email h-email"><span class="msg-err" id="e-email" hidden></span> <span class="hint" id="h-email">견적은 이 주소로 보내 드려요.</span></div>
+            <div class="field"><label for="f-phone">휴대폰 번호 <em id="phone-req">(선택)</em></label> <input class="in" id="f-phone" type="tel" inputmode="numeric" autocomplete="off" placeholder="숫자만 입력" aria-describedby="e-phone"><span class="msg-err" id="e-phone" hidden></span></div>
+          </section>
+          <aside class="sum" aria-labelledby="h-sum">
+            <h2 id="h-sum">보내기 전 확인</h2>
+            <ul id="sum-list"></ul>
+          </aside>
+          <section class="fsec" id="sec-send" aria-labelledby="h-send">
+            <h2 id="h-send"><b>5</b>동의·제출</h2>
+            <div id="consent-box">
+              <div class="field" id="g-agree" style="margin:0">
+                <div class="chk"><input type="checkbox" id="a-terms" aria-describedby="e-agree"><label for="a-terms">[필수] 이용약관에 동의해요</label><button type="button" class="btn-link" data-doc="terms" aria-label="이용약관 보기">보기</button></div>
+                <div class="chk"><input type="checkbox" id="a-priv" aria-describedby="e-agree"><label for="a-priv">[필수] 개인정보 수집·이용에 동의해요</label><button type="button" class="btn-link" data-doc="privacy" aria-label="개인정보 수집·이용 동의 내용 보기">보기</button></div>
+                <div class="chk"><input type="checkbox" id="a-age" aria-describedby="e-agree"><label for="a-age">[필수] 만 14세 이상이에요</label><span></span></div>
+                <span class="msg-err" id="e-agree" hidden></span>
+              </div>
+              <div class="hp" aria-hidden="true" inert><label for="f-hp">이 칸은 비워 두세요</label><input id="f-hp" name="company_url" type="text" tabindex="-1" autocomplete="off"></div>
+            </div>
+            <div class="submit-wrap"><button type="submit" class="btn" id="submit">문의 보내기</button></div>
+            <div class="progress" id="progress" role="status" aria-live="polite" hidden>
+              <span id="progress-text"></span>
+              <div class="bar"><i id="progress-bar"></i></div>
+            </div>
+            <div class="notice is-err" id="net-err" role="alert" hidden style="margin-top:16px">
+              <span id="net-err-text"></span><br><button type="button" class="btn btn-sm" id="retry" style="margin-top:10px">다시 제출</button>
+              <p class="small" style="margin-top:8px">입력한 내용과 고른 파일은 그대로 있어요</p>
+            </div>
+            <div class="notice is-err" id="send-err" role="alert" hidden style="margin-top:16px"></div>
+          </section>
+        </form>
+      </div>
+      <dialog id="dlg-leave" aria-labelledby="t-leave">
+        <div class="dlg-h">
+          <h2 id="t-leave">이 페이지를 나갈까요?</h2>
+        </div>
+        <div class="dlg-b">
+          <p>작성한 내용이 사라져요. 이 페이지를 나갈까요?</p>
+        </div>
+        <div class="dlg-f"><button type="button" class="btn" id="leave-ok">나가기</button><button type="button" class="btn btn-2" id="leave-stay" autofocus>계속 작성</button></div>
+      </dialog>
+      <dialog id="dlg-addr" aria-labelledby="t-addr">
+        <div class="dlg-h">
+          <h2 id="t-addr">주소 검색</h2>
+          <button type="button" class="dlg-x" data-close>닫기</button>
+        </div>
+        <div class="dlg-b">
+          <div id="addr-status" role="status" class="sub" style="margin-bottom:8px"></div>
+          <div id="addr-embed"></div>
+          <div id="addr-fail" hidden>
+            <p>주소 검색이 잠시 안 돼요. 다시 시도하거나, 직접 수령으로 바꾸거나, 아래 문의로 연락해 주세요.</p>
+            <div class="btn-row" style="margin-top:12px">
+              <button type="button" class="btn btn-2" id="addr-retry">다시 시도</button>
+              <button type="button" class="btn btn-2" id="addr-pickup">직접 수령으로 바꾸기</button>
+            </div>
+          </div>
+        </div>
+      </dialog>
+      <dialog id="dlg-doc" aria-labelledby="t-doc">
+        <div class="dlg-h">
+          <h2 id="t-doc"></h2>
+          <button type="button" class="dlg-x" data-close>닫기</button>
+        </div>
+        <div class="dlg-b" id="doc-body"></div>
+        <div class="dlg-f"><button type="button" class="btn btn-2" data-close>닫기</button></div>
+      </dialog>
+    </main>
+    <!-- sync:footer -->
+    <footer class="ft">
+      <div class="wrap">
+        <p class="ch"><strong>문의</strong><span class="it"><a href="mailto:3dmakergoyang@gmail.com">이메일</a></span><span class="it"><a href="tel:050714653222">전화</a></span><span class="it"><a href="sms:050714653222">문자</a></span><span class="it"><a href="https://open.kakao.com/o/ssF8saOi" target="_blank" rel="noopener noreferrer">카카오톡</a></span><span class="it"><a href="https://talk.naver.com/ct/w2her7n?frm=mnmb&amp;frm=nmb_detail#nafullscreen" target="_blank" rel="noopener noreferrer">네이버 톡톡</a></span></p>
+        <p class="biz"><span>3dmaker</span><span>대표 김동은</span><span>사업자등록번호 674-16-02907</span><span>경기도 고양시 덕양구 충장로 152번길 39</span><span>전화 0507-1465-3222</span><span>이메일 3dmakergoyang@gmail.com</span><span>호스팅 제공: GitHub, Inc. (GitHub Pages)</span></p>
+        <p class="nav"><span class="it"><a href="terms.html">이용약관</a></span><span class="it"><b><a href="privacy.html">개인정보처리방침</a></b></span><span class="it"><a href="event.html">이벤트</a></span><span class="copy">© 3dmaker</span></p>
+      </div>
+    </footer>
+    <!-- /sync:footer -->
+    <script src="assets/js/config.js?v=2026121904" defer></script>
+    <script src="assets/js/lib.js?v=2026121904" defer></script>
+    <script src="assets/js/common.js?v=2026121904" defer></script>
+    <script src="assets/js/api.js?v=2026121904" defer></script>
+    <script src="assets/js/inquiry.js?v=2026121904" defer></script>
+  </body>
+</html>

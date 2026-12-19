@@ -1,7 +1,7 @@
 /*
  * 바깥으로 나가는 동작은 전부 이 파일 한 곳에 있다.
  *
- * 파일: config.js 의 DRIVE.url (Google Apps Script 웹 앱, tools/drive-upload.gs)로 보낸다. 성공하면 드라이브 링크를 받는다.
+ * 파일: config.js 의 DRIVE.url (Google Apps Script 웹 앱, 도구 폴더의 drive-upload.gs)로 보낸다. 성공하면 드라이브 링크를 받는다.
  * 메일: config.js 의 EMAILJS 가 enabled:true 이고 publicKey 가 있으면, 파일 저장 뒤 EmailJS REST 로 2통(대표님 알림·고객 확인)을 보낸다.
  *        메일에는 파일을 붙이지 않고 이름·크기·드라이브 링크(file_url)만 적는다.
  * 접수 불가: DRIVE.url 또는 EmailJS 키가 비어 있으면 getStatus().open 이 false → 문의 화면이 '접수 불가'로 보이고 제출이 막힌다.

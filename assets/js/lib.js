@@ -1,4 +1,4 @@
-/* 공통 도우미 — 브라우저와 tools/sync.mjs(Node)에서 같이 쓴다. 화면 문구 조립은 여기 한 곳. */
+/* 공통 도우미 — layout.js·common.js·화면별 JS가 같이 쓴다. 화면 문구 조립은 여기 한 곳. */
 (function (g) {
   var L = {};
 

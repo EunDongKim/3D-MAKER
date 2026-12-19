@@ -256,6 +256,13 @@ button {
 
 }
 
+/* 공통 머리·꼬리·문의 줄(layout.js)은 상자를 만들지 않는다. 안쪽 요소가 그대로 배치되고 머리는 sticky 를 유지한다 */
+site-header,
+site-footer,
+site-channels {
+  display: contents;
+}
+
 /* 상단 */
 .hd {
   border-bottom: 1px solid var(--line);

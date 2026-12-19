@@ -354,55 +354,63 @@
   }
   ["dlg-leave", "dlg-addr", "dlg-doc"].forEach(function (i) { wireDialog($(i)); });
 
-  /* 약관·처리방침 문안 (terms.html·privacy.html 페이지와 같은 내용). {상호} 등은 config.js 값으로 채운다. */
-  var DOC_DATA = {"terms":{"secs":[{"h":"제1조 (목적)","b":[["p","이 약관은 {상호}(이하 \"사업자\")가 제공하는 3D 프린팅 출력대행 서비스(이하 \"서비스\")를 이용할 때 사업자와 이용자의 권리·의무를 정합니다."]]},{"h":"제2조 (서비스 내용)","b":[["p","사업자는 이용자가 보낸 3D 모델 파일(STL·3MF·ZIP)을 FDM 방식 3D 프린터로 출력하고, 출력물을 택배 또는 직접 수령으로 전달합니다. 모델링·수정·후가공은 별도 안내가 없으면 포함되지 않습니다."]]},{"h":"제3조 (문의와 계약)","b":[["ol",["사이트 문의는 견적 요청이며, 문의만으로 계약이 성립하지 않습니다.","사업자는 파일을 확인한 뒤 금액·완료일·환불 기준을 이메일로 안내합니다.","이용자가 안내를 확인하고 금액을 입금하면 계약이 성립합니다.","출력이 어렵거나 부적절한 파일(제5조)은 견적 없이 거절할 수 있으며, 이 경우 사유를 알려 드립니다."]]]},{"h":"제4조 (금액과 결제)","b":[["p","금액은 기본료와 소재·크기·출력 시간 등에 따라 정하며, 사이트의 가격 안내와 견적 메일을 따릅니다. 결제는 견적 메일에 적힌 계좌로 입금합니다."]]},{"h":"제5조 (파일과 권리)","b":[["ol",["이용자는 보낸 파일을 출력할 권리가 있어야 합니다. 다른 사람의 저작권·상표권 등을 침해한 파일로 생긴 책임은 이용자에게 있습니다.","사업자는 법령에 어긋나거나 위험한 물건(총기·부품 등)으로 보이는 파일, 권리 침해가 뚜렷한 파일은 출력하지 않습니다.","받은 파일은 출력과 문의 처리에만 쓰고, 다른 목적으로 쓰거나 남에게 주지 않습니다.","사업자는 완성된 출력물을 찍은 사진을 사이트 등에 작업 사례로 실을 수 있습니다. 이때 이용자의 이름·연락처 등 개인정보는 싣지 않습니다. 원하지 않으면 문의할 때 요청사항에 적거나 언제든 연락해 주세요. 요청하시면 싣지 않거나 내립니다."]]]},{"h":"제6조 (출력물의 특성)","b":[["p","FDM 출력물에는 적층 무늬, 지지대 자국, 작은 치수 오차가 생길 수 있으며 이는 불량이 아닙니다."]]},{"h":"제7조 (취소와 환불)","b":[["ol",["입금 전에는 무료로 취소할 수 있습니다.","출력을 시작하기 전에는 전액 환불합니다.","출력을 시작한 뒤에는 환불할 수 없습니다. 다만 받은 파일과 현저히 달라 본래 사용하는 용도로 사용할 수 없거나, 출력물을 보고 모델을 알 수 없을 만큼 현저히 다른 불량 출력물은 다시 출력하거나 환불합니다."]]]},{"h":"제8조 (수령과 배송)","b":[["p","택배는 안내한 배송비 기준을 따르며, 배송 중 파손은 택배사 기준에 따라 처리를 돕습니다. 직접 수령은 안내한 장소·시간에 합니다. 완료 안내 후 30일 동안 연락 없이 찾아가지 않은 출력물은 처분할 수 있습니다."]]},{"h":"제9조 (책임의 한계)","b":[["p","사업자는 천재지변, 택배사 사정 등 사업자의 잘못이 없는 사유로 생긴 지연·손해에 책임지지 않습니다. 출력물의 사용 결과(조립·하중·식품 접촉 등)는 이용자 책임입니다."]]},{"h":"제10조 (약관 변경)","b":[["p","약관을 바꾸면 시행 7일 전부터 사이트에 알립니다."]]},{"h":"제11조 (분쟁)","b":[["p","분쟁은 서로 협의해 해결하고, 협의가 안 되면 관할 법원은 민사소송법에 따릅니다."]]}],"intro":[],"tail":["부칙: 이 약관은 2026-12-19부터 시행합니다."]},"privacy":{"secs":[{"h":"1. 처리 목적","b":[["p","출력 견적 안내, 출력·수령·배송 진행, 접수 확인 메일 발송, 문의 응대"]]},{"h":"2. 처리 항목","b":[["ul",["필수: 이름(닉네임), 이메일, 보낸 3D 모델 파일","택배를 고른 경우 필수: 휴대폰 번호, 배송 주소","선택: 휴대폰 번호, 요청사항","사이트는 쿠키를 쓰지 않으며, 접수 요약은 이용자 브라우저(세션 저장소)에만 잠시 남습니다."]]]},{"h":"3. 보유 기간","b":[["p","접수일로부터 1년 보관 후 파기합니다. 거래가 이루어진 경우 전자상거래법에 따라 계약·대금 결제·공급 기록 5년, 소비자 불만·분쟁 처리 기록 3년 보관합니다."]]},{"h":"4. 제3자 제공","b":[["p","하지 않습니다. 택배 발송 때 택배사에 이름·휴대폰 번호·주소를 전달하는 것은 배송을 위한 것입니다."]]},{"h":"5. 처리 위탁과 국외 이전","b":[["table",[["받는 곳","맡기는 일","항목","나라"],["Google LLC (Google 드라이브·Apps Script)","접수 파일 저장","3D 모델 파일, 문의번호","미국"],["EmailJS Pte. Ltd.","접수 확인·알림 메일 발송","이름, 이메일, 휴대폰 번호, 주소, 요청사항","싱가포르 법인 (서버 소재국 확인 필요)"],["GitHub, Inc. (GitHub Pages)","사이트 호스팅","접속 기록(IP 등, GitHub가 처리)","미국"]]],["ul",["이전 시기·방법: 문의를 제출할 때 인터넷으로 전송","보유 기간: 위 3번과 같음 (각 업체 정책에 따라 파기)","국외 이전을 원하지 않으면 문의 대신 이메일 {이메일}로 연락하실 수 있습니다.","주소 검색에는 카카오 우편번호 서비스를 쓰며, 검색어만 카카오에 전달되고 사업자는 저장하지 않습니다."]]]},{"h":"6. 파기","b":[["p","보유 기간이 끝나면 메일·드라이브 파일을 지체 없이 삭제합니다."]]},{"h":"7. 이용자의 권리","b":[["p","이용자는 언제든 개인정보 열람·정정·삭제·처리 정지를 {이메일}로 요청할 수 있고, 사업자는 지체 없이 처리합니다."]]},{"h":"8. 안전성 확보 조치","b":[["p","접수 파일과 메일은 사업자만 접근할 수 있는 계정에 보관합니다."]]},{"h":"9. 개인정보 보호책임자","b":[["p","{대표자} · {이메일} · {전화}"]]},{"h":"10. 변경","b":[["p","이 방침을 바꾸면 사이트에 알립니다. 시행일: 2026-12-19"]]}],"intro":[["p","{상호}(이하 \"사업자\")는 개인정보 보호법에 따라 이용자의 개인정보를 다음과 같이 처리합니다."]],"tail":[]}};
-  var DOC_VAL = { "상호": "business.name", "대표자": "business.ceo", "이메일": "contact.email", "전화": "contact.phone" };
-  function docText(s) {
-    var f = document.createDocumentFragment();
-    s.split(/(\{[^}]+\})/).forEach(function (t) {
-      var m = /^\{(.+)\}$/.exec(t);
-      f.appendChild(document.createTextNode(m && DOC_VAL[m[1]] ? String(L.get(cfg, DOC_VAL[m[1]])) : t));
-    });
-    return f;
+  /* 약관·처리방침: 창을 열 때 terms.html·privacy.html 의 본문을 가져와 보여 준다. 문안은 그 두 파일에서만 고친다. */
+  var DOC_URL = { terms: "terms.html", privacy: "privacy.html" };
+  var docSeq = 0;
+  function docLink(k, text) {
+    return el("p", { style: "margin-top:16px" }, [el("a", { class: "link", href: DOC_URL[k], target: "_blank", rel: "noopener", text: text })]);
   }
-  function docBlock(b) {
-    var k = b[0], n;
-    if (k === "p") { n = el("p", { style: "margin-top:8px" }); n.appendChild(docText(b[1])); return n; }
-    if (k === "ol" || k === "ul") {
-      n = el(k, { class: k === "ul" ? "bullets" : "num", style: "margin-top:8px" });
-      b[1].forEach(function (t) { var li = el("li"); li.appendChild(docText(t)); n.appendChild(li); });
-      return n;
-    }
-    n = el("div", { class: "tbl" });
-    var tb = el("table"), th = el("tr"), body = el("tbody");
-    b[1][0].forEach(function (c) { var h = el("th", { scope: "col" }); h.appendChild(docText(c)); th.appendChild(h); });
-    tb.appendChild(el("thead", {}, [th]));
-    b[1].slice(1).forEach(function (row) {
-      var tr = el("tr");
-      row.forEach(function (c, j) { var td = el("td", { "data-label": b[1][0][j] }); td.appendChild(docText(c)); tr.appendChild(td); });
-      body.appendChild(tr);
+  /* 가져온 조각 정리: 실행·삽입 위험 태그와 on* 속성, id(화면의 다른 id와 겹침), 쪽 안 이동 링크 제거 */
+  function docClean(n) {
+    n.querySelectorAll("script,style,iframe,object,embed,link,form,base,meta").forEach(function (x) { x.remove(); });
+    [n].concat([].slice.call(n.querySelectorAll("*"))).forEach(function (x) {
+      x.removeAttribute("id");
+      [].slice.call(x.attributes).forEach(function (a) { if (/^on/i.test(a.name)) x.removeAttribute(a.name); });
+      var h = x.getAttribute("href");
+      if (h !== null && !/^(https?:|mailto:|tel:|sms:)/i.test(h) && !/^[\w-]+\.html$/.test(h)) x.removeAttribute("href");
     });
-    tb.appendChild(body); n.appendChild(tb); return n;
+    return n;
   }
-  var DOCS = function (k, b) {
-    var d = DOC_DATA[k];
-    b.appendChild(el("p", { class: "sub", text: "버전 v1.0 · 시행일 2026-12-19" }));
-    d.intro.forEach(function (x) { b.appendChild(docBlock(x)); });
-    d.secs.forEach(function (s) {
-      b.appendChild(el("h3", { text: s.h, style: "margin-top:20px;font-size:16px;line-height:24px" }));
-      s.b.forEach(function (x) { b.appendChild(docBlock(x)); });
+  function docShow(k, html, body) {
+    var d = new DOMParser().parseFromString(html, "text/html");
+    var doc = d.querySelector("main .doc");
+    if (!doc) throw new Error("no doc");
+    var ver = d.querySelector("main .page-head p");
+    if (ver) body.appendChild(el("p", { class: "sub", text: ver.textContent }));
+    [].slice.call(doc.children).forEach(function (n, i) {
+      if (n.classList.contains("toc") || (i === 0 && n.tagName === "H2")) return;   /* 목차는 창에서 뺀다 */
+      n = docClean(document.importNode(n, true));
+      if (n.tagName === "H2") n = el("h3", { text: n.textContent, style: "margin-top:20px;font-size:16px;line-height:24px" });
+      else if (/^(P|OL|UL)$/.test(n.tagName)) n.setAttribute("style", "margin-top:8px");
+      body.appendChild(n);
     });
-    d.tail.forEach(function (t) { b.appendChild(docBlock(["p", t])); });
-    b.appendChild(el("p", { style: "margin-top:16px" }, [el("a", { class: "link", href: k === "terms" ? "terms.html" : "privacy.html", target: "_blank", rel: "noopener", text: k === "terms" ? "이용약관 페이지에서 보기" : "개인정보처리방침 페이지에서 보기" })]));
-  };
-  document.querySelectorAll("[data-doc]").forEach(function (b) {
-    b.addEventListener("click", function () {
-      var k = b.getAttribute("data-doc"), body = $("doc-body");
+    L.fill(cfg, body);
+    body.appendChild(docLink(k, k === "terms" ? "이용약관 페이지에서 보기" : "개인정보처리방침 페이지에서 보기"));
+  }
+  function docOpen(k) {
+    var body = $("doc-body"), my = ++docSeq;
+    body.textContent = "";
+    body.scrollTop = 0;
+    body.appendChild(el("p", { class: "sub", text: "불러오는 중이에요…" }));
+    $("t-doc").textContent = k === "terms" ? "이용약관" : "개인정보 수집·이용 동의";
+    $("dlg-doc").showModal();
+    var u = new URL(DOC_URL[k], location.href);
+    fetch(u.href).then(function (r) {
+      if (!r.ok || new URL(r.url).origin !== location.origin) throw new Error("fetch");
+      return r.text();
+    }).then(function (html) {
+      if (my !== docSeq) return;
       body.textContent = "";
-      $("t-doc").textContent = k === "terms" ? "이용약관" : "개인정보 수집·이용 동의";
-      DOCS(k, body);
-      $("dlg-doc").showModal();
+      docShow(k, html, body);
+    }).catch(function () {
+      if (my !== docSeq) return;
+      body.textContent = "";
+      body.appendChild(el("p", { text: "내용을 불러오지 못했어요." }));
+      body.appendChild(docLink(k, "새 창에서 보기"));
     });
+  }
+  document.querySelectorAll("[data-doc]").forEach(function (b) {
+    b.addEventListener("click", function () { docOpen(b.getAttribute("data-doc")); });
   });
 
   /* 주소 검색 (카카오 우편번호 서비스. 불러오지 못하면 직접 입력) */

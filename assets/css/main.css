@@ -833,7 +833,7 @@ details.q[open] > summary::after {
   color: var(--ink);
 }
 
-.q-body p + p, .q-body ul {
+.q-body p + p, .q-body ul, .q-body .ch {
   margin-top: 8px;
 }
 
@@ -1044,7 +1044,7 @@ ol.num li {
   white-space: nowrap;
 }
 
-.simple-page .it + .it::before {
+.simple-page .it + .it::before, .q-body .it + .it::before {
   content: "|";
   margin: 0 8px;
   color: var(--line-in);
@@ -1091,6 +1091,15 @@ ol.num li {
   color: var(--sub);
   line-height: 16px;
   margin: 2px 0;
+  white-space: nowrap;
+}
+
+.ft .nav .ver {
+  margin-left: 6px;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--sub);
 }
 
 .ft .nav .copy::before {
@@ -1144,6 +1153,10 @@ ol.num li {
 
   .ft .ch > strong {
     padding-left: 7px;
+  }
+
+  .ft .nav .copy {
+    padding: 0 0 0 6px;
   }
 
   .ft .it, .ft .ch > strong, .ft .nav .copy {

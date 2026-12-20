@@ -176,7 +176,7 @@
     var ext = (f.name.split(".").pop() || "").toLowerCase();
     if (f.name.indexOf(".") < 0 || cfg.file.exts.indexOf(ext) < 0) return "STL·3MF·ZIP 파일만 받을 수 있어요. 다른 형식은 STL이나 3MF로 내보내 올리거나 문의로 보내 주세요.";
     if (f.size === 0) return "빈 파일이에요. 파일을 다시 내보내 올려 주세요.";
-    if (f.size > MAX) return "파일은 " + cfg.file.maxMB + "MB까지 올릴 수 있어요.";
+    if (f.size > MAX) return cfg.file.maxMB + "MB를 초과한 파일은 첨부할 수 없습니다. 파일을 최적화해 주세요.";
     return "";
   }
   function takeFile(f) {

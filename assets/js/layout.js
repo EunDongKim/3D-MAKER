@@ -67,7 +67,7 @@
       '    <p class="biz"><span>' + esc(b.name) + "</span><span>대표 " + esc(b.ceo) + "</span><span>사업자등록번호 " + esc(b.regNo) + "</span><span>" +
         esc(cfg.pickupAddress) + "</span><span>전화 " + esc(c.phone) + "</span><span>이메일 " + esc(c.email) + "</span><span>호스팅 제공: " + esc(b.hosting) + "</span></p>\n" +
       '    <p class="nav"><span class="it"><a href="' + P + 'terms.html">이용약관</a></span><span class="it"><b><a href="' + P + 'privacy.html">개인정보처리방침</a></b></span><span class="it"><a href="' + P +
-        'event.html">이벤트</a></span><span class="copy">© ' + esc(b.name) + "</span></p>\n  </div>\n</footer>";
+        'event.html">이벤트</a></span><span class="copy">© ' + esc(b.name) + (cfg.version ? '<span class="ver">v' + esc(cfg.version) + "</span>" : "") + "</span></p>\n  </div>\n</footer>";
   }
 
   function define(name, html) {

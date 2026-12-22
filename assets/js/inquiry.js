@@ -104,7 +104,7 @@
     }
     var m = mat(p.rec.material), ps = preset(p.rec.preset);
     var mOn = m && m.enabled && m.colors.some(function (c) { return c.enabled; });
-    $("rec-text").textContent = "이 용도에는 " + (mOn ? m.name + " · " : "") + ps.name + "을 추천해요.";
+    $("rec-text").textContent = "이 용도에는 " + (mOn ? m.name + " · " : "") + ps.name + " 설정을 추천해요.";
     var curM = mat(checked("material")), curP = preset(checked("preset"));
     now.textContent = "지금 고른 값: " + (curM ? curM.name : "소재 선택 전") + " · " + (curP ? curP.name : "출력 설정 선택 전");
     btn.hidden = (!mOn || checked("material") === p.rec.material) && checked("preset") === p.rec.preset;
@@ -117,6 +117,7 @@
     var m = mat(p.rec.material);
     if (m && m.enabled && checked("material") !== m.id) { setChecked("material", m.id); onMaterial(); }
     if (checked("preset") !== p.rec.preset) { setChecked("preset", p.rec.preset); onPreset(); }
+    revalidate("material"); revalidate("preset"); updateRec(); /* 코드로 고르면 change 가 안 생겨 직접 갱신 */
     update();
   });
 
@@ -130,14 +131,14 @@
     infill.disabled = false; $("infill-minus").disabled = false; $("infill-plus").disabled = false;
     infill.value = String(p.infill);
     state.infillDefault = p.infill;
-    $("infill-changed").textContent = edited ? "프리셋을 바꿔 인필이 기본값 " + p.infill + "%로 바뀌었어요." : "";
+    $("infill-changed").textContent = edited ? "출력 설정을 바꿔 인필이 기본값 " + p.infill + "%로 바뀌었어요." : "";
     setErr("infill", "");
     infillUi();
   }
   function infillUi() {
     var d = state.infillDefault, v = infillVal();
     $("infill-def").hidden = d === null;
-    if (d !== null) $("infill-def").textContent = "이 프리셋 기본값: " + d + "%";
+    if (d !== null) $("infill-def").textContent = "이 설정의 기본값: " + d + "%";
     $("infill-reset").hidden = d === null || String(d) === infill.value.trim();
     $("infill-minus").disabled = infill.disabled || (!isNaN(v) && v <= 5);
     $("infill-plus").disabled = infill.disabled || (!isNaN(v) && v >= 100);
@@ -245,7 +246,7 @@
     file: function () { return state.file ? "" : "STL·3MF·ZIP 파일을 골라 주세요"; },
     material: function () { return checked("material") ? "" : "소재를 골라 주세요"; },
     color: function () { return checked("color") ? "" : "색상을 골라 주세요"; },
-    preset: function () { return checked("preset") ? "" : "출력 설정(프리셋)을 골라 주세요"; },
+    preset: function () { return checked("preset") ? "" : "출력 설정을 골라 주세요"; },
     infill: function () { var v = infillVal(); return (!isNaN(v) && v >= 5 && v <= 100) ? "" : "인필은 5~100% 사이에서 1% 단위로 입력해 주세요"; },
     qty: function () { var v = qtyVal(); return (!isNaN(v) && v >= 1 && v <= 50) ? "" : "1~50개까지 입력할 수 있어요"; },
     recv: function () { return checked("recv") ? "" : "수령 방법을 골라 주세요"; },

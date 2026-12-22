@@ -36,7 +36,7 @@
         </div>
         <div class="stack" id="bands" aria-live="polite">
           <div class="notice is-err" id="band-closed" hidden>지금은 접수할 수 없어요. 잠시 후 다시 시도하거나 아래 문의로 연락해 주세요.</div>
-          <div class="notice is-tint" id="band-inapp" hidden>이 화면에서 파일을 올릴 수 없다면 기본 브라우저로 열어 주세요. 카카오톡: 오른쪽 위 메뉴 → 다른 브라우저로 열기</div>
+          <div class="notice is-tint" id="band-inapp" hidden>이 화면에서 파일을 올릴 수 없다면, 앱 메뉴에서 '다른 브라우저로 열기' 또는 '외부 브라우저로 열기'를 눌러 주세요.</div>
         </div>
         <nav class="jump" aria-label="작성 순서"><a href="#sec-file"><b>1</b>파일</a><a href="#sec-print"><b>2</b>출력 정보</a><a href="#sec-recv"><b>3</b>수령·일정</a><a href="#sec-me"><b>4</b>고객 정보</a><a href="#sec-send"><b>5</b>동의·제출</a></nav>
         <div class="err-sum" id="err-sum" tabindex="-1" role="alert" hidden></div>
@@ -59,17 +59,6 @@
           </section>
           <section class="fsec" id="sec-print" aria-labelledby="h-print">
             <h2 id="h-print"><b>2</b>출력 정보</h2>
-            <fieldset class="field" id="g-material" role="radiogroup" aria-describedby="e-material">
-              <legend>소재 <em>(필수)</em></legend>
-              <div class="opts" id="mat-list"></div>
-              <span class="msg-err" id="e-material" hidden></span>
-            </fieldset>
-            <fieldset class="field" id="g-color" role="radiogroup" aria-describedby="e-color h-color">
-              <legend>색상 <em>(필수)</em></legend>
-              <p class="color-lock" id="color-lock">먼저 소재를 골라 주세요</p>
-              <div class="colors" id="color-list" hidden></div>
-              <span class="msg-err" id="color-reset" style="color:var(--ink);font-weight:400" hidden>소재를 바꿔서 색상을 다시 골라 주세요.</span> <span class="msg-err" id="e-color" hidden></span> <span class="hint" id="h-color">여러 색으로 출력하려면 요청사항에 적어 주세요.</span>
-            </fieldset>
             <div class="field">
               <label for="f-purpose">무엇을 만드시나요? <em>(선택)</em></label>
               <select class="in" id="f-purpose" aria-describedby="h-purpose">
@@ -82,6 +71,17 @@
                 <button type="button" class="btn btn-2 btn-sm" id="rec-apply" style="margin-top:8px">추천대로 고르기</button>
               </div>
             </div>
+            <fieldset class="field" id="g-material" role="radiogroup" aria-describedby="e-material">
+              <legend>소재 <em>(필수)</em></legend>
+              <div class="opts" id="mat-list"></div>
+              <span class="msg-err" id="e-material" hidden></span>
+            </fieldset>
+            <fieldset class="field" id="g-color" role="radiogroup" aria-describedby="e-color h-color">
+              <legend>색상 <em>(필수)</em></legend>
+              <p class="color-lock" id="color-lock">먼저 소재를 골라 주세요</p>
+              <div class="colors" id="color-list" hidden></div>
+              <span class="msg-err" id="color-reset" style="color:var(--ink);font-weight:400" hidden>소재를 바꿔서 색상을 다시 골라 주세요.</span> <span class="msg-err" id="e-color" hidden></span> <span class="hint" id="h-color">여러 색으로 출력하려면 요청사항에 적어 주세요.</span>
+            </fieldset>
             <fieldset class="field" id="g-preset" role="radiogroup" aria-describedby="e-preset h-preset">
               <legend>출력 설정 <em>(필수)</em></legend>
               <span class="hint" id="h-preset" style="margin:-4px 0 8px">고르기 어려우면 표준을 고르세요. 이름 옆 ?를 누르면 설명이 보여요.</span>
@@ -89,12 +89,12 @@
               <span class="msg-err" id="e-preset" hidden></span>
             </fieldset>
             <div class="field">
-              <label for="f-infill">인필 <em>(필수)</em></label>
+              <label for="f-infill">인필(속 채움) <em>(필수)</em></label>
               <div style="display:flex;align-items:center;flex-wrap:wrap">
                 <div class="stepper"><button type="button" id="infill-minus" aria-label="인필 1% 줄이기" disabled>−</button><input class="in num" id="f-infill" inputmode="numeric" autocomplete="off" disabled aria-describedby="e-infill h-infill h-infill-2" placeholder="--"><button type="button" id="infill-plus" aria-label="인필 1% 늘리기" disabled>+</button></div>
                 <span class="unit">%</span>
               </div>
-              <span class="hint" id="h-infill">프리셋을 고르면 기본값이 채워져요</span> <span class="hint" id="infill-def" hidden></span> <button type="button" class="btn-link" id="infill-reset" hidden style="margin-top:4px">기본값으로</button> <span class="hint" id="infill-changed" role="status"></span> <span class="msg-err" id="e-infill" hidden></span> <span class="hint" id="h-infill-2">인필은 물체 속을 채우는 비율이에요. 높을수록 튼튼하지만 무게·출력 시간·금액이 늘어요.</span>
+              <span class="hint" id="h-infill">출력 설정을 고르면 기본값이 채워져요</span> <span class="hint" id="infill-def" hidden></span> <button type="button" class="btn-link" id="infill-reset" hidden style="margin-top:4px">기본값으로</button> <span class="hint" id="infill-changed" role="status"></span> <span class="msg-err" id="e-infill" hidden></span> <span class="hint" id="h-infill-2">인필은 물체 속을 채우는 비율이에요. 높을수록 튼튼하지만 무게·출력 시간·금액이 늘어요.</span>
             </div>
             <div class="field">
               <label for="f-qty">출력 수량 <em>(필수)</em></label>
@@ -122,7 +122,7 @@
                 <div><input class="in" id="f-addr2" placeholder="상세 주소 (예: 101동 202호)" aria-label="상세 주소" maxlength="100" aria-describedby="e-addr2"><span class="msg-err" id="e-addr2" hidden></span></div>
               </div>
             </fieldset>
-            <div class="field"><label for="f-date">희망 완료일 <em>(필수)</em></label> <input class="in" type="date" id="f-date" aria-describedby="e-date h-date"><span class="msg-err" id="e-date" hidden></span> <span class="hint" id="h-date">완료일은 견적 메일에서 확정해 드려요.</span></div>
+            <div class="field"><label for="f-date">희망 완료일 <em>(필수)</em></label> <input class="in" type="date" id="f-date" aria-describedby="e-date h-date"><span class="msg-err" id="e-date" hidden></span> <span class="hint" id="h-date">출력이 끝나는 날이에요. 택배는 받기까지 며칠 더 걸려요. 완료일은 견적 메일에서 확정해 드려요.</span></div>
             <div class="field">
               <label for="f-note">요청사항 <em>(필수)</em></label> <textarea class="in" id="f-note" maxlength="1000" aria-describedby="e-note c-note h-event" placeholder="예: 바닥 면이 매끈했으면 좋겠어요. 특별히 없으면 '없음'이라고 적어 주세요."></textarea>
               <div class="counter" id="c-note"><span id="note-n">0</span> / 1,000</div>

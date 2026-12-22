@@ -5,7 +5,7 @@
  */
 window.SITE_CONFIG = {
   // 사이트 버전. 푸터 맨 끝에 보인다(이용약관 버전과는 별개)
-  version: "1.0.1",
+  version: "1.0.2",
   // 가격·배송 (원 단위, 부가세 포함)
   basePrice: 8000,
   shipping: { parcel: 3000, remote: 7000, freeOver: 25000 },
@@ -80,8 +80,8 @@ window.SITE_CONFIG = {
 
   // 제작 용도와 추천 (추천 없음은 rec 를 비움)
   purposes: [
-    { id: "DECOR", name: "장식·피규어", rec: { material: "PLA", preset: "HQ" } },
-    { id: "PROTOTYPE", name: "시제품·모양 확인", rec: { material: "PLA", preset: "STD" } },
+    { id: "DECOR", name: "전시·장식·피규어", rec: { material: "PLA", preset: "HQ" } },
+    { id: "PROTOTYPE", name: "과제·시제품(모양 확인)", rec: { material: "PLA", preset: "STD" } },
     { id: "HOUSEHOLD", name: "생활용품·소품", rec: { material: "PLA", preset: "STD" } },
     { id: "FUNCTIONAL", name: "힘 받는 부품", rec: { material: "PETG", preset: "STR" } },
     { id: "OUTDOOR", name: "야외·욕실(햇빛·물기)", rec: { material: "PETG", preset: "STD" } },

@@ -1044,6 +1044,10 @@ ol.num li {
   white-space: nowrap;
 }
 
+.q-body .it {
+  white-space: nowrap;
+}
+
 .simple-page .it + .it::before, .q-body .it + .it::before {
   content: "|";
   margin: 0 8px;

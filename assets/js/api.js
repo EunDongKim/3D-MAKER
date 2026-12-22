@@ -7,7 +7,7 @@
  * 접수 불가: DRIVE.url 또는 EmailJS 키가 비어 있으면 getStatus().open 이 false → 문의 화면이 '접수 불가'로 보이고 제출이 막힌다.
  * 숨은 칸(honeypot): form.hp 가 채워져 있으면 아무것도 보내지 않고 접수된 것처럼 끝낸다(자동 입력 프로그램용).
  *
- * 시험 모드: 주소 뒤에 ?mock=값 (값이 있으면 실제로는 아무데도 보내지 않는다. 값이 아래에 없으면 'ok' 와 같다)
+ * 시험 모드(localhost·127.0.0.1에서만): 주소 뒤에 ?mock=값 (값이 있으면 실제로는 아무데도 보내지 않는다. 값이 아래에 없으면 'ok' 와 같다)
  *   ok             정상 접수
  *   server-error   서버 검증 오류 (파일·색상·휴대폰)
  *   network        전송 끊김 (첫 제출만. '다시 제출'하면 처음 받은 문의번호로 성공)
@@ -18,10 +18,11 @@
  *   inapp          인앱 브라우저 안내 띠
  */
 window.SiteApi = (function () {
-  var MOCK = new URLSearchParams(location.search).get("mock") || "";
+  var MOCK = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? new URLSearchParams(location.search).get("mock") || "" : "";
+  var mem = {}; /* sessionStorage를 못 써도 같은 화면 안에서는 기억한다 */
   var store = {
-    get: function (k) { try { return JSON.parse(sessionStorage.getItem(k) || "{}"); } catch (e) { return {}; } },
-    set: function (k, v) { try { sessionStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+    get: function (k) { if (mem[k]) return mem[k]; try { return JSON.parse(sessionStorage.getItem(k) || "{}"); } catch (e) { return {}; } },
+    set: function (k, v) { mem[k] = v; try { sessionStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   };
   function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
   function makeNo() {
@@ -56,11 +57,11 @@ window.SiteApi = (function () {
       body: JSON.stringify({ service_id: cfg.serviceId, template_id: template, user_id: cfg.publicKey, template_params: params })
     }).then(function (r) { if (!r.ok) throw new Error("mail " + r.status); });
   }
-  /* 메일 2통. 대표님 알림이 먼저. 알림이 실패하면 false(접수를 끊김으로 처리해 다시 제출하게 함).
-     고객 확인 메일만 실패하면 true + customerFailed. 같은 제출 키는 메일마다 한 번만 보낸다 */
+  /* 메일 2통. 대표님 알림이 먼저. 알림이 실패하면 owner:false(접수 실패로 처리해 다시 제출하게 함).
+     고객 확인 메일만 실패하면 customer:false. 같은 화면·같은 문의번호는 메일마다 한 번만 보낸다 */
   async function sendMails(form, no, fileUrl) {
     var cfg = mailCfg(), sent = store.get("mail_sent"), p = mailParams(form, no, fileUrl), r = { owner: true, customer: true };
-    var k = form.submitKey;
+    var k = form.submitKey + ":" + no;
     if (!sent[k + ":o"]) {
       try { await sendMail(cfg, cfg.templateOwner, p); sent[k + ":o"] = 1; store.set("mail_sent", sent); }
       catch (e) { if (window.console) console.warn("알림 메일 발송 실패", e && e.message); r.owner = false; return r; }
@@ -147,16 +148,20 @@ window.SiteApi = (function () {
       if (form.hp) return wait(600).then(function () { return { ok: true, no: makeNo() }; });
       if (MOCK) return mockSubmit(form, onProgress);
       if (!ready()) return Promise.resolve({ ok: false, type: "closed" });
-      var done = store.get("drive_done"), no = done[form.submitKey] && done[form.submitKey].no;
       return (async function () {
-        if (!no) no = makeNo();
-        var fileUrl = done[form.submitKey] && done[form.submitKey].url;
+        /* 문의번호는 파일 지문(이름·크기·수정 시각)마다 하나. 올리기 전에 저장해야 응답이 끊겨도 같은 번호로 다시 올린다.
+           접수에 성공하면 지워서 다음 문의는 새 번호를 받는다 */
+        var done = store.get("drive_done"), f = form.file, key = JSON.stringify([f.name, f.size, f.lastModified]);
+        var d = done[key] || (done[key] = { no: makeNo() }), no = d.no;
+        store.set("drive_done", done);
+        var fileUrl = d.url;
         if (!fileUrl) {
-          fileUrl = await uploadFile(form, no, onProgress);
-          done[form.submitKey] = { no: no, url: fileUrl }; store.set("drive_done", done);
+          fileUrl = d.url = await uploadFile(form, no, onProgress);
+          store.set("drive_done", done);
         } else onProgress && onProgress(100);
         var m = await sendMails(form, no, fileUrl);
-        if (!m.owner) throw { type: "network" };
+        if (!m.owner) throw { type: "mail", no: no };
+        delete done[key]; store.set("drive_done", done);
         return m.customer ? { ok: true, no: no } : { ok: true, no: no, mailFailed: true };
       })();
     },

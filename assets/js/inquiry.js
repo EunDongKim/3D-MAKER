@@ -233,6 +233,13 @@
     if (t) { t.focus({ preventScroll: true }); t.scrollIntoView({ block: "center", behavior: "smooth" }); }
   }
 
+  /* 오류가 2개 이상이면 요약 상자로, 1개면 그 칸으로 */
+  function goError(count, first) {
+    if (count < 2) return focusField(first);
+    var box = $("err-sum");
+    box.focus({ preventScroll: true }); box.scrollIntoView({ block: "start", behavior: "smooth" });
+  }
+
   /* ---------- 검사 ---------- */
   var V = {
     file: function () { return state.file ? "" : "STL·3MF·ZIP 파일을 골라 주세요"; },
@@ -328,6 +335,7 @@
     var q = qtyVal();
     rows.push(["수량·수령", "수량 " + (isNaN(q) ? "-" : q) + "개" + (checked("recv") ? " · " + (checked("recv") === "PARCEL" ? "택배" : "직접 수령") : "") + (pu ? " · 제작 용도 " + pu.name : ""), "sec-recv"]);
     rows.push(["희망 완료일", $("f-date").value, "sec-recv"]);
+    rows.push(["견적 받을 이메일", $("f-email").value.trim(), "sec-me"]); /* 화면에만. summaryRows()(저장되는 요약)에는 넣지 않는다 */
     var ul = $("sum-list"); ul.textContent = "";
     rows.forEach(function (r) {
       var li = el("li", r[1] ? {} : { class: "empty" }, [el("span", { class: "k", text: r[0] })]);
@@ -485,9 +493,9 @@
       if (res.type === "validation") {
         res.errors.forEach(function (x) { setErr(x.field, x.msg); });
         if (res.errors.some(function (x) { return x.field === "color"; })) { /* 꺼진 색상은 고르기 전 상태로 */ }
-        showSummary(ORDER.filter(function (k) { return !$("e-" + k).hidden; }));
-        $("err-sum").scrollIntoView({ block: "start", behavior: "smooth" });
-        focusField(res.errors[0].field); return;
+        var bad = ORDER.filter(function (k) { return !$("e-" + k).hidden; });
+        showSummary(bad);
+        goError(bad.length, res.errors[0].field); return;
       }
       var T = {
         closed: "지금은 접수할 수 없어요. 잠시 후 다시 시도하거나 아래 문의로 연락해 주세요.",
@@ -496,29 +504,35 @@
       };
       if (res.type === "closed") { $("band-closed").hidden = false; $("submit").disabled = true; }
       $("send-err").textContent = T[res.type] || T.closed; $("send-err").hidden = false;
-    }).catch(function () {
+    }).catch(function (err) {
       end();
-      $("net-err-text").textContent = "전송이 끊겨 접수되지 않았어요. 입력한 내용은 그대로 있어요. '다시 제출'을 눌러 주세요.";
+      $("net-err-text").textContent = err && err.type === "mail"
+        ? "파일은 저장됐지만 접수 알림을 보내지 못했어요. '다시 제출'을 눌러 주세요. 그래도 안 되면 문의번호(" + err.no + ")를 아래 문의로 알려 주세요."
+        : "전송이 끊겨 접수되지 않았어요. '다시 제출'을 눌러 주세요. 계속 안 되면 아래 문의로 연락해 주세요.";
       $("net-err").hidden = false; $("retry").focus();
     });
   }
   function end() { state.submitting = false; lock(false); $("progress").hidden = true; window.removeEventListener("beforeunload", beforeUnload); }
-  $("retry").addEventListener("click", send);
-  form.addEventListener("submit", function (e) {
-    e.preventDefault();
+  /* '문의 보내기'와 '다시 제출'이 같은 검사를 거친다 */
+  function trySubmit() {
     if (state.submitting) return;
     state.tried = true;
     var errs = validateAll();
     showSummary(errs);
-    if (errs.length) { focusField(errs[0]); return; }
+    if (errs.length) { goError(errs.length, errs[0]); return; }
     send();
-  });
+  }
+  form.addEventListener("submit", function (e) { e.preventDefault(); trySubmit(); });
+  $("retry").addEventListener("click", trySubmit);
 
   /* ---------- 시작 ---------- */
   var tom = new Date(); tom.setDate(tom.getDate() + 1);
   var last = new Date(); last.setDate(last.getDate() + 90);
   $("f-date").min = ymd(tom); $("f-date").max = ymd(last);
   buildMaterials(); buildPresets(); buildPurposes(); qtyUi(); update();
+  /* 진행 중인 이벤트에 join 값이 있을 때만 참여 방법 안내. 끝나면 저절로 사라진다 */
+  var joinEv = cfg.events.filter(function (e) { return e.join && L.eventStatus(e, new Date()) === "ACTIVE"; })[0];
+  if (joinEv) { $("h-event").textContent = "당근 이벤트에 참여하시면 '" + joinEv.join + "'와 당근 닉네임을 적어 주세요."; $("h-event").hidden = false; }
   api.getStatus().then(function (s) {
     if (!s.open) { $("band-closed").hidden = false; $("submit").disabled = true; }
     if (s.inApp || /KAKAOTALK|NAVER\(inapp|Instagram/i.test(navigator.userAgent)) $("band-inapp").hidden = false;

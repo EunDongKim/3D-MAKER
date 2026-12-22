@@ -124,9 +124,10 @@
             </fieldset>
             <div class="field"><label for="f-date">희망 완료일 <em>(필수)</em></label> <input class="in" type="date" id="f-date" aria-describedby="e-date h-date"><span class="msg-err" id="e-date" hidden></span> <span class="hint" id="h-date">완료일은 견적 메일에서 확정해 드려요.</span></div>
             <div class="field">
-              <label for="f-note">요청사항 <em>(필수)</em></label> <textarea class="in" id="f-note" maxlength="1000" aria-describedby="e-note c-note" placeholder="예: 바닥 면이 매끈했으면 좋겠어요. 특별히 없으면 '없음'이라고 적어 주세요."></textarea>
+              <label for="f-note">요청사항 <em>(필수)</em></label> <textarea class="in" id="f-note" maxlength="1000" aria-describedby="e-note c-note h-event" placeholder="예: 바닥 면이 매끈했으면 좋겠어요. 특별히 없으면 '없음'이라고 적어 주세요."></textarea>
               <div class="counter" id="c-note"><span id="note-n">0</span> / 1,000</div>
               <span class="msg-err" id="e-note" hidden></span>
+              <span class="hint" id="h-event" hidden></span>
             </div>
           </section>
           <section class="fsec" id="sec-me" aria-labelledby="h-me">
@@ -137,7 +138,7 @@
           </section>
           <aside class="sum" aria-labelledby="h-sum">
             <h2 id="h-sum">보내기 전 확인</h2>
-            <ul id="sum-list"></ul>
+            <ul id="sum-list" style="overflow-wrap:anywhere"></ul>
           </aside>
           <section class="fsec" id="sec-send" aria-labelledby="h-send">
             <h2 id="h-send"><b>5</b>동의·제출</h2>
@@ -145,7 +146,8 @@
               <div class="field" id="g-agree" style="margin:0">
                 <div class="chk"><input type="checkbox" id="a-terms" aria-describedby="e-agree"><label for="a-terms">[필수] 이용약관에 동의해요</label><button type="button" class="btn-link" data-doc="terms" aria-label="이용약관 보기">보기</button></div>
                 <div class="chk"><input type="checkbox" id="a-priv" aria-describedby="e-agree"><label for="a-priv">[필수] 개인정보 수집·이용에 동의해요</label><button type="button" class="btn-link" data-doc="privacy" aria-label="개인정보 수집·이용 동의 내용 보기">보기</button></div>
-                <div class="chk"><input type="checkbox" id="a-age" aria-describedby="e-agree"><label for="a-age">[필수] 만 14세 이상이에요</label><span></span></div>
+                <div class="chk"><input type="checkbox" id="a-age" aria-describedby="e-agree h-age"><label for="a-age">[필수] 만 14세 이상이에요</label><span></span></div>
+                <span class="hint" id="h-age">만 19세 미만은 보호자 동의를 받고 주문해 주세요. 동의가 없으면 본인이나 보호자가 계약을 취소할 수 있어요.</span>
                 <span class="msg-err" id="e-agree" hidden></span>
               </div>
               <div class="hp" aria-hidden="true" inert><label for="f-hp">이 칸은 비워 두세요</label><input id="f-hp" name="company_url" type="text" tabindex="-1" autocomplete="off"></div>
@@ -158,6 +160,7 @@
             <div class="notice is-err" id="net-err" role="alert" hidden style="margin-top:16px">
               <span id="net-err-text"></span><br><button type="button" class="btn btn-sm" id="retry" style="margin-top:10px">다시 제출</button>
               <p class="small" style="margin-top:8px">입력한 내용과 고른 파일은 그대로 있어요</p>
+              <div class="q-body" style="padding:0;color:inherit"><site-channels></site-channels></div>
             </div>
             <div class="notice is-err" id="send-err" role="alert" hidden style="margin-top:16px"></div>
           </section>

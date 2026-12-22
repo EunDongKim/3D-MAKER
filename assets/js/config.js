@@ -5,7 +5,7 @@
  */
 window.SITE_CONFIG = {
   // 사이트 버전. 푸터 맨 끝에 보인다(이용약관 버전과는 별개)
-  version: "1.0.0",
+  version: "1.0.1",
   // 가격·배송 (원 단위, 부가세 포함)
   basePrice: 8000,
   shipping: { parcel: 3000, remote: 7000, freeOver: 25000 },

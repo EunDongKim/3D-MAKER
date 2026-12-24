@@ -10,16 +10,13 @@
     <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
     <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32">
     <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-    <link rel="stylesheet" href="assets/css/main.css?v=2026121904">
+    <link rel="stylesheet" href="assets/css/main.css">
+    <script src="assets/js/config.js"></script>
+    <script src="assets/js/lib.js"></script>
+    <script src="assets/js/layout.js"></script>
   </head>
   <body>
-    <!-- sync:header page="simple" -->
-    <header class="hd">
-      <div class="wrap hd-in">
-        <a class="logo" href="index.html"><img src="assets/img/logo.png" alt="3DMAKER 메인으로" width="154" height="22"></a>
-      </div>
-    </header>
-    <!-- /sync:header -->
+    <site-header page="simple"></site-header>
     <main id="main">
       <div class="wrap simple-page">
         <h1>잠시 문제가 생겼어요</h1>
@@ -29,14 +26,10 @@
           <a class="btn btn-2" href="index.html">메인으로</a>
         </div>
         <div class="ch">
-          <!-- sync:channels -->
-          <p class="ch"><strong>문의</strong> <span class="it"><a href="mailto:3dmakergoyang@gmail.com">이메일</a></span><span class="it"><a href="tel:050714653222">전화</a></span><span class="it"><a href="sms:050714653222">문자</a></span><span class="it"><a href="https://open.kakao.com/o/ssF8saOi" target="_blank" rel="noopener noreferrer">카카오톡</a></span><span class="it"><a href="https://talk.naver.com/ct/w2her7n?frm=mnmb&amp;frm=nmb_detail#nafullscreen" target="_blank" rel="noopener noreferrer">네이버 톡톡</a></span></p>
-          <!-- /sync:channels -->
+          <site-channels></site-channels>
         </div>
       </div>
     </main>
-    <script src="assets/js/config.js?v=2026121904" defer></script>
-    <script src="assets/js/lib.js?v=2026121904" defer></script>
-    <script src="assets/js/common.js?v=2026121904" defer></script>
+    <script src="assets/js/common.js" defer></script>
   </body>
 </html>

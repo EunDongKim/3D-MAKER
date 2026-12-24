@@ -1,9 +1,11 @@
 /*
  * 사이트 설정 — 관리자가 바꾸는 값은 모두 이 파일 한 곳에 둔다.
  * 나중에 서버 API가 생기면 이 객체를 API 응답으로 바꾸면 된다.
- * [대괄호] 값은 아직 정해지지 않은 자리표시다. 실제 값으로 바꾼 뒤 `node tools/sync.mjs` 를 실행한다(README 참고).
+ * [대괄호] 값은 아직 정해지지 않은 자리표시다. 실제 값으로 바꾸고 저장하면 끝이다(도구 실행 없음. 도구 폴더 README 참고).
  */
 window.SITE_CONFIG = {
+  // 사이트 버전. 푸터 맨 끝에 보인다(이용약관 버전과는 별개)
+  version: "1.0.2",
   // 가격·배송 (원 단위, 부가세 포함)
   basePrice: 8000,
   shipping: { parcel: 3000, remote: 7000, freeOver: 25000 },
@@ -25,7 +27,7 @@ window.SITE_CONFIG = {
     enabled: true
   },
 
-  // 파일 저장 (Google Apps Script 웹 앱). tools/drive-upload.gs 를 배포한 뒤 나온 "웹 앱 URL"을 url 에 넣는다.
+  // 파일 저장 (Google Apps Script 웹 앱). 도구 폴더의 drive-upload.gs 를 배포한 뒤 나온 "웹 앱 URL"을 url 에 넣는다.
   // url 이나 EMAILJS 키가 비어 있으면 문의 화면은 '접수 불가'로 보인다(문의가 사라지지 않게).
   DRIVE: { url: "https://script.google.com/macros/s/AKfycbzaJ8RrQiR3m7Lry5jk6j_fd6siPOn6rOc3uMKG8jGXUQfOZr5r26lMwLuBzeUJimdJng/exec" },
 
@@ -51,10 +53,10 @@ window.SITE_CONFIG = {
       id: "PLA", name: "PLA", enabled: true,
       desc: "깔끔하게 나와요. 소품·피규어·시제품에 맞아요",
       colors: [
-        { id: "PLA-WHITE", name: "흰색", hex: "#F2F2F2", enabled: true },
-        { id: "PLA-BLACK", name: "검정", hex: "#222222", enabled: true },
-        { id: "PLA-GRAY", name: "회색", hex: "#8A8C93", enabled: true },
-        { id: "PLA-RED", name: "빨강", hex: "#C0282D", enabled: true }
+        { id: "PLA-IVORY", name: "아이보리 화이트(흰색)", hex: "#F3F0E4", enabled: true },
+        { id: "PLA-CHARCOAL", name: "차콜(검은색)", hex: "#35373A", enabled: true },
+        { id: "PLA-ASHGRAY", name: "애쉬그레이", hex: "#A3A6A8", enabled: true },
+        { id: "PLA-DARKBLUE", name: "다크블루", hex: "#1F2F56", enabled: true }
       ]
     },
     {
@@ -78,8 +80,8 @@ window.SITE_CONFIG = {
 
   // 제작 용도와 추천 (추천 없음은 rec 를 비움)
   purposes: [
-    { id: "DECOR", name: "장식·피규어", rec: { material: "PLA", preset: "HQ" } },
-    { id: "PROTOTYPE", name: "시제품·모양 확인", rec: { material: "PLA", preset: "STD" } },
+    { id: "DECOR", name: "전시·장식·피규어", rec: { material: "PLA", preset: "HQ" } },
+    { id: "PROTOTYPE", name: "과제·시제품(모양 확인)", rec: { material: "PLA", preset: "STD" } },
     { id: "HOUSEHOLD", name: "생활용품·소품", rec: { material: "PLA", preset: "STD" } },
     { id: "FUNCTIONAL", name: "힘 받는 부품", rec: { material: "PETG", preset: "STR" } },
     { id: "OUTDOOR", name: "야외·욕실(햇빛·물기)", rec: { material: "PETG", preset: "STD" } },

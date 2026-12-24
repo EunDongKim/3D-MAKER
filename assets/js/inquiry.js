@@ -104,7 +104,7 @@
     }
     var m = mat(p.rec.material), ps = preset(p.rec.preset);
     var mOn = m && m.enabled && m.colors.some(function (c) { return c.enabled; });
-    $("rec-text").textContent = "이 용도에는 " + (mOn ? m.name + " · " : "") + ps.name + "을 추천해요.";
+    $("rec-text").textContent = "이 용도에는 " + (mOn ? m.name + " · " : "") + ps.name + " 설정을 추천해요.";
     var curM = mat(checked("material")), curP = preset(checked("preset"));
     now.textContent = "지금 고른 값: " + (curM ? curM.name : "소재 선택 전") + " · " + (curP ? curP.name : "출력 설정 선택 전");
     btn.hidden = (!mOn || checked("material") === p.rec.material) && checked("preset") === p.rec.preset;
@@ -117,6 +117,7 @@
     var m = mat(p.rec.material);
     if (m && m.enabled && checked("material") !== m.id) { setChecked("material", m.id); onMaterial(); }
     if (checked("preset") !== p.rec.preset) { setChecked("preset", p.rec.preset); onPreset(); }
+    revalidate("material"); revalidate("preset"); updateRec(); /* 코드로 고르면 change 가 안 생겨 직접 갱신 */
     update();
   });
 
@@ -130,14 +131,14 @@
     infill.disabled = false; $("infill-minus").disabled = false; $("infill-plus").disabled = false;
     infill.value = String(p.infill);
     state.infillDefault = p.infill;
-    $("infill-changed").textContent = edited ? "프리셋을 바꿔 인필이 기본값 " + p.infill + "%로 바뀌었어요." : "";
+    $("infill-changed").textContent = edited ? "출력 설정을 바꿔 인필이 기본값 " + p.infill + "%로 바뀌었어요." : "";
     setErr("infill", "");
     infillUi();
   }
   function infillUi() {
     var d = state.infillDefault, v = infillVal();
     $("infill-def").hidden = d === null;
-    if (d !== null) $("infill-def").textContent = "이 프리셋 기본값: " + d + "%";
+    if (d !== null) $("infill-def").textContent = "이 설정의 기본값: " + d + "%";
     $("infill-reset").hidden = d === null || String(d) === infill.value.trim();
     $("infill-minus").disabled = infill.disabled || (!isNaN(v) && v <= 5);
     $("infill-plus").disabled = infill.disabled || (!isNaN(v) && v >= 100);
@@ -176,7 +177,7 @@
     var ext = (f.name.split(".").pop() || "").toLowerCase();
     if (f.name.indexOf(".") < 0 || cfg.file.exts.indexOf(ext) < 0) return "STL·3MF·ZIP 파일만 받을 수 있어요. 다른 형식은 STL이나 3MF로 내보내 올리거나 문의로 보내 주세요.";
     if (f.size === 0) return "빈 파일이에요. 파일을 다시 내보내 올려 주세요.";
-    if (f.size > MAX) return "파일은 " + cfg.file.maxMB + "MB까지 올릴 수 있어요.";
+    if (f.size > MAX) return cfg.file.maxMB + "MB를 초과한 파일은 첨부할 수 없습니다. 파일을 최적화해 주세요.";
     return "";
   }
   function takeFile(f) {
@@ -233,12 +234,19 @@
     if (t) { t.focus({ preventScroll: true }); t.scrollIntoView({ block: "center", behavior: "smooth" }); }
   }
 
+  /* 오류가 2개 이상이면 요약 상자로, 1개면 그 칸으로 */
+  function goError(count, first) {
+    if (count < 2) return focusField(first);
+    var box = $("err-sum");
+    box.focus({ preventScroll: true }); box.scrollIntoView({ block: "start", behavior: "smooth" });
+  }
+
   /* ---------- 검사 ---------- */
   var V = {
     file: function () { return state.file ? "" : "STL·3MF·ZIP 파일을 골라 주세요"; },
     material: function () { return checked("material") ? "" : "소재를 골라 주세요"; },
     color: function () { return checked("color") ? "" : "색상을 골라 주세요"; },
-    preset: function () { return checked("preset") ? "" : "출력 설정(프리셋)을 골라 주세요"; },
+    preset: function () { return checked("preset") ? "" : "출력 설정을 골라 주세요"; },
     infill: function () { var v = infillVal(); return (!isNaN(v) && v >= 5 && v <= 100) ? "" : "인필은 5~100% 사이에서 1% 단위로 입력해 주세요"; },
     qty: function () { var v = qtyVal(); return (!isNaN(v) && v >= 1 && v <= 50) ? "" : "1~50개까지 입력할 수 있어요"; },
     recv: function () { return checked("recv") ? "" : "수령 방법을 골라 주세요"; },
@@ -328,6 +336,7 @@
     var q = qtyVal();
     rows.push(["수량·수령", "수량 " + (isNaN(q) ? "-" : q) + "개" + (checked("recv") ? " · " + (checked("recv") === "PARCEL" ? "택배" : "직접 수령") : "") + (pu ? " · 제작 용도 " + pu.name : ""), "sec-recv"]);
     rows.push(["희망 완료일", $("f-date").value, "sec-recv"]);
+    rows.push(["견적 받을 이메일", $("f-email").value.trim(), "sec-me"]); /* 화면에만. summaryRows()(저장되는 요약)에는 넣지 않는다 */
     var ul = $("sum-list"); ul.textContent = "";
     rows.forEach(function (r) {
       var li = el("li", r[1] ? {} : { class: "empty" }, [el("span", { class: "k", text: r[0] })]);
@@ -354,55 +363,63 @@
   }
   ["dlg-leave", "dlg-addr", "dlg-doc"].forEach(function (i) { wireDialog($(i)); });
 
-  /* 약관·처리방침 문안 (terms.html·privacy.html 페이지와 같은 내용). {상호} 등은 config.js 값으로 채운다. */
-  var DOC_DATA = {"terms":{"secs":[{"h":"제1조 (목적)","b":[["p","이 약관은 {상호}(이하 \"사업자\")가 제공하는 3D 프린팅 출력대행 서비스(이하 \"서비스\")를 이용할 때 사업자와 이용자의 권리·의무를 정합니다."]]},{"h":"제2조 (서비스 내용)","b":[["p","사업자는 이용자가 보낸 3D 모델 파일(STL·3MF·ZIP)을 FDM 방식 3D 프린터로 출력하고, 출력물을 택배 또는 직접 수령으로 전달합니다. 모델링·수정·후가공은 별도 안내가 없으면 포함되지 않습니다."]]},{"h":"제3조 (문의와 계약)","b":[["ol",["사이트 문의는 견적 요청이며, 문의만으로 계약이 성립하지 않습니다.","사업자는 파일을 확인한 뒤 금액·완료일·환불 기준을 이메일로 안내합니다.","이용자가 안내를 확인하고 금액을 입금하면 계약이 성립합니다.","출력이 어렵거나 부적절한 파일(제5조)은 견적 없이 거절할 수 있으며, 이 경우 사유를 알려 드립니다."]]]},{"h":"제4조 (금액과 결제)","b":[["p","금액은 기본료와 소재·크기·출력 시간 등에 따라 정하며, 사이트의 가격 안내와 견적 메일을 따릅니다. 결제는 견적 메일에 적힌 계좌로 입금합니다."]]},{"h":"제5조 (파일과 권리)","b":[["ol",["이용자는 보낸 파일을 출력할 권리가 있어야 합니다. 다른 사람의 저작권·상표권 등을 침해한 파일로 생긴 책임은 이용자에게 있습니다.","사업자는 법령에 어긋나거나 위험한 물건(총기·부품 등)으로 보이는 파일, 권리 침해가 뚜렷한 파일은 출력하지 않습니다.","받은 파일은 출력과 문의 처리에만 쓰고, 다른 목적으로 쓰거나 남에게 주지 않습니다.","사업자는 완성된 출력물을 찍은 사진을 사이트 등에 작업 사례로 실을 수 있습니다. 이때 이용자의 이름·연락처 등 개인정보는 싣지 않습니다. 원하지 않으면 문의할 때 요청사항에 적거나 언제든 연락해 주세요. 요청하시면 싣지 않거나 내립니다."]]]},{"h":"제6조 (출력물의 특성)","b":[["p","FDM 출력물에는 적층 무늬, 지지대 자국, 작은 치수 오차가 생길 수 있으며 이는 불량이 아닙니다."]]},{"h":"제7조 (취소와 환불)","b":[["ol",["입금 전에는 무료로 취소할 수 있습니다.","출력을 시작하기 전에는 전액 환불합니다.","출력을 시작한 뒤에는 환불할 수 없습니다. 다만 받은 파일과 현저히 달라 본래 사용하는 용도로 사용할 수 없거나, 출력물을 보고 모델을 알 수 없을 만큼 현저히 다른 불량 출력물은 다시 출력하거나 환불합니다."]]]},{"h":"제8조 (수령과 배송)","b":[["p","택배는 안내한 배송비 기준을 따르며, 배송 중 파손은 택배사 기준에 따라 처리를 돕습니다. 직접 수령은 안내한 장소·시간에 합니다. 완료 안내 후 30일 동안 연락 없이 찾아가지 않은 출력물은 처분할 수 있습니다."]]},{"h":"제9조 (책임의 한계)","b":[["p","사업자는 천재지변, 택배사 사정 등 사업자의 잘못이 없는 사유로 생긴 지연·손해에 책임지지 않습니다. 출력물의 사용 결과(조립·하중·식품 접촉 등)는 이용자 책임입니다."]]},{"h":"제10조 (약관 변경)","b":[["p","약관을 바꾸면 시행 7일 전부터 사이트에 알립니다."]]},{"h":"제11조 (분쟁)","b":[["p","분쟁은 서로 협의해 해결하고, 협의가 안 되면 관할 법원은 민사소송법에 따릅니다."]]}],"intro":[],"tail":["부칙: 이 약관은 2026-12-19부터 시행합니다."]},"privacy":{"secs":[{"h":"1. 처리 목적","b":[["p","출력 견적 안내, 출력·수령·배송 진행, 접수 확인 메일 발송, 문의 응대"]]},{"h":"2. 처리 항목","b":[["ul",["필수: 이름(닉네임), 이메일, 보낸 3D 모델 파일","택배를 고른 경우 필수: 휴대폰 번호, 배송 주소","선택: 휴대폰 번호, 요청사항","사이트는 쿠키를 쓰지 않으며, 접수 요약은 이용자 브라우저(세션 저장소)에만 잠시 남습니다."]]]},{"h":"3. 보유 기간","b":[["p","접수일로부터 1년 보관 후 파기합니다. 거래가 이루어진 경우 전자상거래법에 따라 계약·대금 결제·공급 기록 5년, 소비자 불만·분쟁 처리 기록 3년 보관합니다."]]},{"h":"4. 제3자 제공","b":[["p","하지 않습니다. 택배 발송 때 택배사에 이름·휴대폰 번호·주소를 전달하는 것은 배송을 위한 것입니다."]]},{"h":"5. 처리 위탁과 국외 이전","b":[["table",[["받는 곳","맡기는 일","항목","나라"],["Google LLC (Google 드라이브·Apps Script)","접수 파일 저장","3D 모델 파일, 문의번호","미국"],["EmailJS Pte. Ltd.","접수 확인·알림 메일 발송","이름, 이메일, 휴대폰 번호, 주소, 요청사항","싱가포르 법인 (서버 소재국 확인 필요)"],["GitHub, Inc. (GitHub Pages)","사이트 호스팅","접속 기록(IP 등, GitHub가 처리)","미국"]]],["ul",["이전 시기·방법: 문의를 제출할 때 인터넷으로 전송","보유 기간: 위 3번과 같음 (각 업체 정책에 따라 파기)","국외 이전을 원하지 않으면 문의 대신 이메일 {이메일}로 연락하실 수 있습니다.","주소 검색에는 카카오 우편번호 서비스를 쓰며, 검색어만 카카오에 전달되고 사업자는 저장하지 않습니다."]]]},{"h":"6. 파기","b":[["p","보유 기간이 끝나면 메일·드라이브 파일을 지체 없이 삭제합니다."]]},{"h":"7. 이용자의 권리","b":[["p","이용자는 언제든 개인정보 열람·정정·삭제·처리 정지를 {이메일}로 요청할 수 있고, 사업자는 지체 없이 처리합니다."]]},{"h":"8. 안전성 확보 조치","b":[["p","접수 파일과 메일은 사업자만 접근할 수 있는 계정에 보관합니다."]]},{"h":"9. 개인정보 보호책임자","b":[["p","{대표자} · {이메일} · {전화}"]]},{"h":"10. 변경","b":[["p","이 방침을 바꾸면 사이트에 알립니다. 시행일: 2026-12-19"]]}],"intro":[["p","{상호}(이하 \"사업자\")는 개인정보 보호법에 따라 이용자의 개인정보를 다음과 같이 처리합니다."]],"tail":[]}};
-  var DOC_VAL = { "상호": "business.name", "대표자": "business.ceo", "이메일": "contact.email", "전화": "contact.phone" };
-  function docText(s) {
-    var f = document.createDocumentFragment();
-    s.split(/(\{[^}]+\})/).forEach(function (t) {
-      var m = /^\{(.+)\}$/.exec(t);
-      f.appendChild(document.createTextNode(m && DOC_VAL[m[1]] ? String(L.get(cfg, DOC_VAL[m[1]])) : t));
-    });
-    return f;
+  /* 약관·처리방침: 창을 열 때 terms.html·privacy.html 의 본문을 가져와 보여 준다. 문안은 그 두 파일에서만 고친다. */
+  var DOC_URL = { terms: "terms.html", privacy: "privacy.html" };
+  var docSeq = 0;
+  function docLink(k, text) {
+    return el("p", { style: "margin-top:16px" }, [el("a", { class: "link", href: DOC_URL[k], target: "_blank", rel: "noopener", text: text })]);
   }
-  function docBlock(b) {
-    var k = b[0], n;
-    if (k === "p") { n = el("p", { style: "margin-top:8px" }); n.appendChild(docText(b[1])); return n; }
-    if (k === "ol" || k === "ul") {
-      n = el(k, { class: k === "ul" ? "bullets" : "num", style: "margin-top:8px" });
-      b[1].forEach(function (t) { var li = el("li"); li.appendChild(docText(t)); n.appendChild(li); });
-      return n;
-    }
-    n = el("div", { class: "tbl" });
-    var tb = el("table"), th = el("tr"), body = el("tbody");
-    b[1][0].forEach(function (c) { var h = el("th", { scope: "col" }); h.appendChild(docText(c)); th.appendChild(h); });
-    tb.appendChild(el("thead", {}, [th]));
-    b[1].slice(1).forEach(function (row) {
-      var tr = el("tr");
-      row.forEach(function (c, j) { var td = el("td", { "data-label": b[1][0][j] }); td.appendChild(docText(c)); tr.appendChild(td); });
-      body.appendChild(tr);
+  /* 가져온 조각 정리: 실행·삽입 위험 태그와 on* 속성, id(화면의 다른 id와 겹침), 쪽 안 이동 링크 제거 */
+  function docClean(n) {
+    n.querySelectorAll("script,style,iframe,object,embed,link,form,base,meta").forEach(function (x) { x.remove(); });
+    [n].concat([].slice.call(n.querySelectorAll("*"))).forEach(function (x) {
+      x.removeAttribute("id");
+      [].slice.call(x.attributes).forEach(function (a) { if (/^on/i.test(a.name)) x.removeAttribute(a.name); });
+      var h = x.getAttribute("href");
+      if (h !== null && !/^(https?:|mailto:|tel:|sms:)/i.test(h) && !/^[\w-]+\.html$/.test(h)) x.removeAttribute("href");
     });
-    tb.appendChild(body); n.appendChild(tb); return n;
+    return n;
   }
-  var DOCS = function (k, b) {
-    var d = DOC_DATA[k];
-    b.appendChild(el("p", { class: "sub", text: "버전 v1.0 · 시행일 2026-12-19" }));
-    d.intro.forEach(function (x) { b.appendChild(docBlock(x)); });
-    d.secs.forEach(function (s) {
-      b.appendChild(el("h3", { text: s.h, style: "margin-top:20px;font-size:16px;line-height:24px" }));
-      s.b.forEach(function (x) { b.appendChild(docBlock(x)); });
+  function docShow(k, html, body) {
+    var d = new DOMParser().parseFromString(html, "text/html");
+    var doc = d.querySelector("main .doc");
+    if (!doc) throw new Error("no doc");
+    var ver = d.querySelector("main .page-head p");
+    if (ver) body.appendChild(el("p", { class: "sub", text: ver.textContent }));
+    [].slice.call(doc.children).forEach(function (n, i) {
+      if (n.classList.contains("toc") || (i === 0 && n.tagName === "H2")) return;   /* 목차는 창에서 뺀다 */
+      n = docClean(document.importNode(n, true));
+      if (n.tagName === "H2") n = el("h3", { text: n.textContent, style: "margin-top:20px;font-size:16px;line-height:24px" });
+      else if (/^(P|OL|UL)$/.test(n.tagName)) n.setAttribute("style", "margin-top:8px");
+      body.appendChild(n);
     });
-    d.tail.forEach(function (t) { b.appendChild(docBlock(["p", t])); });
-    b.appendChild(el("p", { style: "margin-top:16px" }, [el("a", { class: "link", href: k === "terms" ? "terms.html" : "privacy.html", target: "_blank", rel: "noopener", text: k === "terms" ? "이용약관 페이지에서 보기" : "개인정보처리방침 페이지에서 보기" })]));
-  };
-  document.querySelectorAll("[data-doc]").forEach(function (b) {
-    b.addEventListener("click", function () {
-      var k = b.getAttribute("data-doc"), body = $("doc-body");
+    L.fill(cfg, body);
+    body.appendChild(docLink(k, k === "terms" ? "이용약관 페이지에서 보기" : "개인정보처리방침 페이지에서 보기"));
+  }
+  function docOpen(k) {
+    var body = $("doc-body"), my = ++docSeq;
+    body.textContent = "";
+    body.scrollTop = 0;
+    body.appendChild(el("p", { class: "sub", text: "불러오는 중이에요…" }));
+    $("t-doc").textContent = k === "terms" ? "이용약관" : "개인정보 수집·이용 동의";
+    $("dlg-doc").showModal();
+    var u = new URL(DOC_URL[k], location.href);
+    fetch(u.href).then(function (r) {
+      if (!r.ok || new URL(r.url).origin !== location.origin) throw new Error("fetch");
+      return r.text();
+    }).then(function (html) {
+      if (my !== docSeq) return;
       body.textContent = "";
-      $("t-doc").textContent = k === "terms" ? "이용약관" : "개인정보 수집·이용 동의";
-      DOCS(k, body);
-      $("dlg-doc").showModal();
+      docShow(k, html, body);
+    }).catch(function () {
+      if (my !== docSeq) return;
+      body.textContent = "";
+      body.appendChild(el("p", { text: "내용을 불러오지 못했어요." }));
+      body.appendChild(docLink(k, "새 창에서 보기"));
     });
+  }
+  document.querySelectorAll("[data-doc]").forEach(function (b) {
+    b.addEventListener("click", function () { docOpen(b.getAttribute("data-doc")); });
   });
 
   /* 주소 검색 (카카오 우편번호 서비스. 불러오지 못하면 직접 입력) */
@@ -477,9 +494,9 @@
       if (res.type === "validation") {
         res.errors.forEach(function (x) { setErr(x.field, x.msg); });
         if (res.errors.some(function (x) { return x.field === "color"; })) { /* 꺼진 색상은 고르기 전 상태로 */ }
-        showSummary(ORDER.filter(function (k) { return !$("e-" + k).hidden; }));
-        $("err-sum").scrollIntoView({ block: "start", behavior: "smooth" });
-        focusField(res.errors[0].field); return;
+        var bad = ORDER.filter(function (k) { return !$("e-" + k).hidden; });
+        showSummary(bad);
+        goError(bad.length, res.errors[0].field); return;
       }
       var T = {
         closed: "지금은 접수할 수 없어요. 잠시 후 다시 시도하거나 아래 문의로 연락해 주세요.",
@@ -488,29 +505,35 @@
       };
       if (res.type === "closed") { $("band-closed").hidden = false; $("submit").disabled = true; }
       $("send-err").textContent = T[res.type] || T.closed; $("send-err").hidden = false;
-    }).catch(function () {
+    }).catch(function (err) {
       end();
-      $("net-err-text").textContent = "전송이 끊겨 접수되지 않았어요. 입력한 내용은 그대로 있어요. '다시 제출'을 눌러 주세요.";
+      $("net-err-text").textContent = err && err.type === "mail"
+        ? "파일은 저장됐지만 접수 알림을 보내지 못했어요. '다시 제출'을 눌러 주세요. 그래도 안 되면 문의번호(" + err.no + ")를 아래 문의로 알려 주세요."
+        : "전송이 끊겨 접수되지 않았어요. '다시 제출'을 눌러 주세요. 계속 안 되면 아래 문의로 연락해 주세요.";
       $("net-err").hidden = false; $("retry").focus();
     });
   }
   function end() { state.submitting = false; lock(false); $("progress").hidden = true; window.removeEventListener("beforeunload", beforeUnload); }
-  $("retry").addEventListener("click", send);
-  form.addEventListener("submit", function (e) {
-    e.preventDefault();
+  /* '문의 보내기'와 '다시 제출'이 같은 검사를 거친다 */
+  function trySubmit() {
     if (state.submitting) return;
     state.tried = true;
     var errs = validateAll();
     showSummary(errs);
-    if (errs.length) { focusField(errs[0]); return; }
+    if (errs.length) { goError(errs.length, errs[0]); return; }
     send();
-  });
+  }
+  form.addEventListener("submit", function (e) { e.preventDefault(); trySubmit(); });
+  $("retry").addEventListener("click", trySubmit);
 
   /* ---------- 시작 ---------- */
   var tom = new Date(); tom.setDate(tom.getDate() + 1);
   var last = new Date(); last.setDate(last.getDate() + 90);
   $("f-date").min = ymd(tom); $("f-date").max = ymd(last);
   buildMaterials(); buildPresets(); buildPurposes(); qtyUi(); update();
+  /* 진행 중인 이벤트에 join 값이 있을 때만 참여 방법 안내. 끝나면 저절로 사라진다 */
+  var joinEv = cfg.events.filter(function (e) { return e.join && L.eventStatus(e, new Date()) === "ACTIVE"; })[0];
+  if (joinEv) { $("h-event").textContent = "당근 이벤트에 참여하시면 '" + joinEv.join + "'와 당근 닉네임을 적어 주세요."; $("h-event").hidden = false; }
   api.getStatus().then(function (s) {
     if (!s.open) { $("band-closed").hidden = false; $("submit").disabled = true; }
     if (s.inApp || /KAKAOTALK|NAVER\(inapp|Instagram/i.test(navigator.userAgent)) $("band-inapp").hidden = false;
